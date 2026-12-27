@@ -1,0 +1,543 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1in,bottom=1.04in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard--Berger Problem: Linear-in-k, Binary-Side-Information, and Omega(k log k) Gaps},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Information theory and source coding}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textsc{doi}\,#1}}}
+\newcommand{\given}{\mid}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-2.2em}Multi-Receiver Suboptimality of Unrestricted\\
+Single-Letter Descriptions in the Heegard--Berger Problem:\\[.35em]
+\large Linear-in-$k$, Binary-Side-Information, and $\Omega(k\log k)$ Gaps}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\and Peiwei Wu}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single encoder describes a memoryless source to $k$ receivers with different side information. We compare the operational rate with an achievable single-letter rate that allows any finite ordered list of descriptions, arbitrary finite auxiliary alphabets and repeated target subsets. For every $k\ge2$ the excess rate can exceed $0.23\lfloor k/2\rfloor$ bits per sample at Hamming distortion $2^{-12}$ on functions of the source, even with full joint support. For $k\ge16$, binary observations and binary demands suffice for a linear gap at distortion $2^{-16}$. At each fixed common distortion below one, polynomial side alphabet sizes permit gaps of order $k\log k$. Both growth orders match a general bound in terms of the side alphabets. The proof pairs complementary records across time and shows that descriptions shared across independent receiver pairs cannot reduce the sum of their single-letter costs.
+\end{abstract}
+
+\section{Introduction}\label{sec:1}
+
+Suppose two receivers can use a single message to answer different questions about a source. Adding a second, independent pair introduces new possibilities. A description could serve three receivers, or it could reach one member of each pair before either pair receives its own refinement. Can such descriptions eliminate the rate penalty of treating one source sample at a time?
+
+The two-decoder construction of Heegard and Berger~\cite{HB} sends one common description followed by private refinements. In our companion paper~\cite{PW} we exhibited a two-decoder law for which a block code beats the optimum of this construction. Here we extend the separation from $k=2$ to every $k\ge2$. We allow the encoder to choose any finite list of target subsets and to correlate the descriptions arbitrarily. The central step is a direct-sum identity that applies even when the list interleaves several independent problems. We then ask how much of the separation survives when each receiver observes just one bit, or when every receiver may tolerate a fixed positive error.
+
+\subsection{Model and scope}
+Let $[k]=\{1,\ldots,k\}$. Take independent copies of $(X,Y_1,\ldots,Y_k)$ on finite alphabets. At block length $b$ the encoder observes only $X^b$ and broadcasts one fixed-length message $M$. Receiver $i$ uses $(M,Y_i^b)$ to form $\widehat X_i^b$ in a finite reproduction alphabet. For bounded nonnegative losses $d_i$, a code of length $n$ bits has rate and distortions
+\[
+ R=n/b,\qquad e_i=b^{-1}\sum_{t=1}^b\mathbb E\,d_i(X_t,\widehat X_{i,t}).
+\]
+Write $R_*(D)$ for the least rate at budgets $D=(D_1,\ldots,D_k)$ in the closed upward hull of these points. Repetition and concatenation give the usual asymptotic interpretation. Zero distortion means vanishing expected average loss. Only the marginal channels $P_{Y_i|X}$ affect performance. We use base-two logarithms except for $\ln$ and natural exponentials. Alphabet sizes such as $|X|$ refer to the designated alphabets. For \emph{function Hamming loss}, $d_i(x,z)=\mathbf1\{z\ne A_i(x)\}$ for a prescribed function $A_i$.
+
+Section~\ref{sec:2} defines the common-plus-private rate $C$ and the ordered-subset rate $L$. Both are achievable, and $R_*\le L\le C$. The word \emph{unrestricted} refers to the list length, order, repetitions, joint law and finite alphabets in~\eqref{eq:1}. The decoding rule and the rate charged for that list are part of the definition. Our results make no assertion about all conceivable single-letter formulas.
+
+This distinction matters for the historical question. Timo, Chan and Grant~\cite{TCG} showed that the expression in \cite[Theorem~2]{HB} can give zero when three decoders require positive rate. They also supplied a corrected achievable bound. We show that the uncorrected expression $H_0$ in~\eqref{eq:2} vanishes throughout the feasible domain for $k\ge3$. The gap studied here has the opposite sign. For two receivers all three expressions agree. The classical degraded case~\cite{HB,TCG} and the conditional less-noisy result of Timo, Oechtering and Wigger~\cite{TOW} identify hypotheses under which the block advantage disappears. We revisit these cases in Section~\ref{sec:9}.
+
+\subsection{Main results}
+Put $a=\lfloor k/2\rfloor$ and $c=k-2a$. In the following statements $D_i=D$ for all $i$ whenever a single budget is specified.
+
+\begin{theorem}[Finite gaps]\label{thm:finite}
+For each $k\ge2$ there are function Hamming instances with $|X|=2^{31a+c}$ and $|Y_i|\le512$ such that at $D=2^{-12}$,
+\[
+ R_*\le a(15+2^{-10})+c,\qquad C-R_*\ge L-R_*>\tfrac{23}{100}a.
+\]
+One instance has deterministic observations and another has full joint support. In the deterministic instance the bounds hold on the entire cube $0\le D_i\le2^{-12}$, with $L-R_*\ge a\log(6/5)$ at its origin.
+\end{theorem}
+
+\begin{theorem}[Binary observations]\label{thm:binary}
+For every $k\ge16$ there is an instance with binary observations and binary function demands, $|X|=2^{30\lfloor k/16\rfloor}$ and
+\[
+ L-R_*>\tfrac1{100}\lfloor k/16\rfloor\qquad\text{at } D=2^{-16}.
+\]
+Thus two is the minimum possible maximum side alphabet size for a strict gap in this range.
+\end{theorem}
+
+\begin{theorem}[Distortion and growth]\label{thm:growth}
+At fixed nonnegative function Hamming budgets, the supremum of $L-R_*$ over finite instances is infinite if at least two budgets are below one. Otherwise $C=L=R_*$ for every instance. For each fixed common $0\le D<1$ there are instances with polynomial individual side alphabet sizes and
+\[
+ L-R_*\ge a(\log k+1).
+\]
+For any bounded losses, $C-R_*\le\sum_i\log |Y_i|$ at feasible budgets. Hence the worst gap has linear order for bounded individual side sizes and order $k\log k$ for a sufficiently large fixed polynomial envelope.
+\end{theorem}
+
+\subsection*{Proof Overview}
+\noindent\begin{minipage}{\linewidth}
+Each record has two questions and two answers.\\
+Reversing a record exchanges the questions with the answers.\\
+The encoder pairs opposite orientations at different times.\\
+A permutation tells each receiver where to copy its answer.\\
+For one sample, local prediction rules instead select a matrix.\\
+A uniform norm bound controls every posterior of the common description.\\
+For several pairs, assign each layer to the first pair it reaches.\\
+An entropy identity accounts for information revealed to later pairs.\\
+Splitting questions into bits preserves copying and gives binary observations.\\
+Counting the correct answers separately extends the bound to fixed distortion.
+\end{minipage}\par\medskip
+
+Sections~\ref{sec:4}--\ref{sec:7} prove Theorem~\ref{thm:finite}. Section~\ref{sec:8} gives a shared loss function with several acceptable answers per source symbol. Sections~\ref{sec:10} and~\ref{sec:11} prove Theorems~\ref{thm:growth} and~\ref{thm:binary}, respectively. Section~\ref{sec:3} gives an exact countable criterion for equality. The finite tests of Section~\ref{sec:6} optimize a particular sufficient condition for the pair construction. Exact global alphabet minima and a finite structural classification remain open in general.
+
+\section{Three single-letter rates}\label{sec:2}
+
+Write $Y=(Y_1,\ldots,Y_k)$. All descriptions jointly form a Markov chain $U-X-Y$. Each formula denotes the lower boundary of the closed, convex, upward hull generated by its cost and actual losses.
+
+\paragraph{Common and private descriptions.} For $C$ use $U=(W,P_1,\ldots,P_k)$, reconstructions from $(W,P_i,Y_i)$ and cost
+\[
+ \max_i I(X;W\mid Y_i)+\sum_i I(X;P_i\mid W,Y_i).
+\]
+\paragraph{Ordered subset descriptions.} For $L$ use any finite sequence $U_1,\ldots,U_s$ with nonempty target sets $S_j\subseteq[k]$, allowing repetitions. Let $V_{ij}=(U_h:h<j,\ i\in S_h)$. Receiver $i$ reconstructs from $(V_{i,s+1},Y_i)$. The cost is
+\begin{equation}\label{eq:1}
+ \sum_{j=1}^s\max_{i\in S_j} H(U_j\mid V_{ij},Y_i)-H(U_1,\ldots,U_s\mid X).
+\end{equation}
+The last entropy is subtracted once. Equivalently subtract $H(U_j\mid X,U_{<j})$ inside each term. Each net term is nonnegative. For $C$, replacing the private joint law given $(X,W)$ by the product of its marginals preserves all private costs and losses. Sending $W$ first and these private descriptions next in \eqref{eq:1} gives $L\le C$. Lower bounds for $L$ apply also to restrictions of \eqref{eq:1}, including one layer per subset in decreasing cardinality order, and to higher charges with the same decoding rules.
+\paragraph{The uncorrected subset sum.} For $H_0$ take one $U_S$ per nonempty subset, the same incidence rule for reconstruction, and
+\begin{equation}\label{eq:2}
+ \sum_{S\ne\varnothing}\max_{i\in S} I(X;U_S\mid Y_i,(U_T:T\supsetneq S)).
+\end{equation}
+Here only the joint Markov condition is imposed. If extra independence or covering constraints are imposed, \eqref{eq:2} alone no longer describes that optimization. At $k=2$, \eqref{eq:2} equals $C$. For $k\ge3$, \eqref{eq:2} can fall below the operational rate~\cite{TCG}. For the variant with conditional product generation from $X$ and strict supersets, use decreasing set size in \eqref{eq:1}. Its negative entropies then condition only on $X$ and strict supersets, and extra earlier received layers can only decrease the positive entropies. Thus the lower bounds for $L$ apply to that variant too.
+
+\begin{proposition}
+Every point generated by \eqref{eq:1} is achievable. Consequently $R_*\le L\le C$.
+\end{proposition}
+\begin{proof} Use a separate i.i.d. marginal codebook per layer, of rate $I(X,U_{<j};U_j)+\epsilon$, independent across layers. Given the source and previously selected words, choose the first jointly typical word. Randomly bin the book independently at rate equal to the net term of \eqref{eq:1} plus $3\epsilon$ (send the index if cheaper). Each target finds a unique word in that bin typical with its side and the already decoded target words. The encoder ignores the bin labels.
+
+For clarity, typicality here means empirical frequencies near the law and absent zero-probability events. For a fixed typical word of a variable $B$, a fresh i.i.d. marginal word of $A$ is jointly typical with probability between $2^{-b(I(A;B)+\eta)}$ and $2^{-b(I(A;B)-\eta)}$ for large $b$, with sufficiently small tolerances, the output tolerance slightly larger than the input tolerance. Indeed round the conditional counts in each positive row, preserving zeros. Each conditional type has between $(b+1)^{-|\mathcal A||\mathcal B|}2^{bH_{\rm type}(A|B)}$ and $2^{bH_{\rm type}(A|B)}$ words by the multinomial bounds (the empirical type is a mode under its own law). Multiply by the marginal word probability and sum at most polynomially many types for the upper bound. Entropy continuity gives the exponents. Choose nested tolerances for the finite number of steps with $\eta<\epsilon/2$. The covering failure tends to zero by independent trials. Conditional on typical selected words and source, the sides are typical with them with probability tending to one by conditional frequency concentration.
+
+When binning, let $R_j$ be the bin rate. For a wrong word, the bin collision costs a factor $2^{-bR_j}$ up to rounding even given all words and selected indices. Drop the wrong-index condition after taking that factor. In the ensuing union bound, each candidate in the original book is independent of the true earlier words and side. This independence is used before conditioning on the outcome of the encoder search. For a binned layer the exponent is at most
+\[
+ I(X,U_{<j};U_j)+\epsilon-R_j-I(U_j;V_{ij},Y_i)+\eta
+ \le -2\epsilon+\eta<0.
+\]
+Use the true previous words when bounding a first error. This proves simultaneous reliability. Typicality gives the losses, and a good fixed code exists by averaging the total bad-event probability. Time sharing and limits give the asserted hull.
+\end{proof}
+
+\section{Exact rate and an instance criterion}\label{sec:3}
+
+For block length $b$, define a finite set $\mathcal F_b$ of tuples of maps $f_i:\mathcal Y_i^b\to\widehat{\mathcal X}_i^b$. Optimize over a single stochastic matrix $P_{F|X^b}$ with this output set. Use $F_i(Y_i^b)$ and let $e_i$ denote the resulting expected per-letter losses. Put
+\[
+ \mathcal R_b(P)=b^{-1}\max_i I(X^b;F\mid Y_i^b).
+\]
+\paragraph{Regularization.} The operational region is exactly the closed upward hull of the union of these points $(\mathcal R_b(P),e)$ over $b,P$. In fact each point is achievable by Section~\ref{sec:2} on supersymbols with one common layer. Conversely each fixed block code has a message specifying a tuple of maps. Merging messages with the same tuple can only reduce conditional information, which was at most the broadcast length. Concatenation gives convexity in the closure. This proof eliminates every auxiliary cardinality issue in the regularization.
+
+\paragraph{Testing equality.} Assign a price to each distortion coordinate. For $A=C$ or $L$ and a nonnegative rational vector $\mu$ put
+\[
+ h_A(\mu)=\inf_{\text{one-letter generators}}\{\text{cost}+\mu\cdot e\},\quad
+ b_j(\mu)=\min_{P_{F|X^j}}\{ \mathcal R_j(P)+\mu\cdot e\}.
+\]
+Then
+\begin{equation}\label{eq:3}
+ \boxed{\quad A=R_* \text{ as regions}\quad\Longleftrightarrow\quad
+ b_j(\mu)\ge h_A(\mu)\quad\text{for every }j\ge1,\ \mu\in\mathbb Q_+^k.\quad}
+\end{equation}
+A strict reverse inequality for one test is equivalent to $A(D)>R_*(D)$ at some feasible budget. More precisely at any feasible budget vector $D$ the two rates to compare are
+\begin{equation}\label{eq:4}
+ \sup_{\mu\in\mathbb Q_+^k}[h_A(\mu)-\mu\cdot D],
+ \qquad
+ \sup_{\mu\in\mathbb Q_+^k}[\inf_{j\ge1} b_j(\mu)-\mu\cdot D].
+\end{equation}
+These statements follow by separation of closed convex upward sets. Normals can be taken nonnegative. A strict separating normal at feasible distortions must have positive rate coefficient since both sets allow sending $X$ and attaining all componentwise minimum losses. Normalize that coefficient to one. Bounded losses give Lipschitz continuity of the support infima in the prices, so rational prices suffice. Outside the feasible domain both rates are infinite. The block infimum also equals the limit by subadditivity of $j b_j(\mu)$, using independent kernels and $\max_i(u_i+v_i)\le\max_i u_i+\max_i v_i$.
+
+For $C$ the test uses only compact finite optimizations for each $j,\mu$. Replace $P_i$ given $W$ by its map from $Y_i$ to the reproduction. Then $|P_i|\le|\widehat{\mathcal X}_i|^{|\mathcal Y_i|}$. Preserve the $|X|-1$ prior coordinates, $k$ conditional entropies $H(X|Y_i,W=w)$, $k$ private costs and $k$ losses by mixing at most $|X|+3k$ choices of $w$ (convex hull dimension plus one). Time sharing can be absorbed in $W$. For $L$ one may enumerate all finite target lists and sizes and take an infimum. Equivalently for every rational block kernel and price and every integer $r>0$, some finite rational one-letter kernel with its decoding rules must have priced cost below the block value plus $1/r$. Density and continuity prove equivalence to \eqref{eq:3}. This characterization is countable. For computable input laws and losses each fixed finite minimum is approximable by a rational mesh with entropy continuity bounds, for example by bounding $-x\log x$ on each coordinate interval. Thus strict failure for $C$ can be found by dovetailing finite tests. No effective stopping time for equality or general $L$ is asserted.
+
+\paragraph{An ordered lower bound.} One computable converse for function Hamming losses is useful independently. For any ordering of distinct receivers $i_1,\ldots,i_s$, demand variables $A_i$, and prices $K_j\ge0$,
+\begin{equation}\label{eq:5}
+ R_*\ \ge\ \sum_{j=1}^s
+ [H(A_{i_j}\mid A_{i_{<j}},Y_{i_{\le j}})-K_jD_{i_j}
+ -\log(1+(|\mathcal A_{i_j}|-1)2^{-K_j})].
+\end{equation}
+Start with the message entropy, condition successively on each additional side block, and split off mutual information with that demand block. The residual is message entropy conditional on all demands and sides so far. The error cost follows coordinatewise from Section~\ref{sec:4}. At zero distortion take all prices to infinity. Two independent fair bits demanded separately with constant sides give two bits in \eqref{eq:5}, strictly above the one-bit individual bound.
+
+\section{A pair of receivers from a relation}\label{sec:4}
+
+The following construction extends the matching argument of~\cite{PW}. For example, if a receiver sees $u$ and needs $a$ at one position, seeing $a$ and needing $u$ at another solves both tasks once the two positions are identified. A single matching must work for both receivers. The relation below specifies the records on which this is possible.
+
+Fix $E\subseteq[N]^4$ of size $m$. Take a uniform record $Z=(u,v,a,b')\in E$ and an independent fair tag $T$. Let $X=(T,Z)$, $Y_i=(T,Q_i)$, and use Hamming loss on $A_i$. The two orientations are
+\[
+ (Q_1,Q_2,A_1,A_2)=
+ \begin{cases}(u,v,a,b')&T=0,\\(a,b',u,v)&T=1.\end{cases}
+\]
+Use answer alphabet $[N]$, or append the opposite tag to the demanded answer. In either convention the answer alphabet size $d$ is at most $2N$. In either case the questions and answers at a fixed tag identify a record. Write $E_0=E$, $E_1$ for the reversed relation. Let
+\[
+ \rho=\max_{t,f,g}\left\|(\mathbf1\{(u,v,f(u),g(v))\in E_t\})_{u,v}\right\|_{2\to2},
+\]
+where $f,g:[N]\to[N]$. Invalid tagged answers simply zero out rows or columns. We will use
+\begin{equation}\label{eq:6}
+ \rho < (1-r)\sqrt m/N,\qquad 0<r<1.
+\end{equation}
+
+\subsection{Operational code}
+Put $h=\lceil\log m\rceil$. For each length $\ell$ fix a list of $m^\ell(2\ell h+1)$ coordinate permutations such that for every ordered pair of words over $E$ of equal type, some listed permutation maps the first word to the second. Indeed a uniform permutation hits a prescribed such pair with probability at least $m^{-\ell}$ by uniformity on the type class. The union failure bound is $m^{2\ell}\exp(-2\ell h-1)<1$. Lists may repeat entries. Take the first successful list in a fixed order.
+
+In a block of length $b$ take the first $\ell$ positions of each tag, where $\ell$ is the smaller count. Conditional on the tags the two record words are independent uniform. Edit the second to have the type of the first by replacing $q=\tfrac12\sum_z |N_z-N'_z|$ excess entries. Send just the list index matching the edited words, padded for the largest possible list. Copy each receiver's own question at the matched position in both directions. Tags give both position lists. Only the $2q$ positions in bad pairs and the unmatched positions may be wrong. Conditional count differences have variance $2\ell(1-1/m)/m$ per letter. Cauchy--Schwarz gives $\mathbb E[2q\mid T^b]\le\sqrt{2\ell(m-1)}$. The mean absolute tag imbalance is at most $\sqrt b$. Thus
+\begin{equation}\label{eq:7}
+ R_{\rm code}\le\tfrac12\log m+\frac{\log(bh+1)+1}{b},\qquad
+ e_i\le\sqrt{(m-1)/b}+1/\sqrt b.
+\end{equation}
+In particular $R_*(0,0)\le\tfrac12\log m$. This is a fixed code on i.i.d. samples with no common randomness.
+
+\subsection{Posterior inequality}
+Fix any common and private kernel. At each posterior $p$ of $Z$ given $(W,T)$ define the weights
+\[
+ b_z=\sqrt{p_{Q_1}(q_1)p_{Q_2}(q_2)}
+       p_{A_1|Q_1}(a_1|q_1)p_{A_2|Q_2}(a_2|q_2).
+\]
+Null conditional laws can be filled arbitrarily. Jensen gives
+\begin{equation}\label{eq:8}
+ H(Z)-\tfrac12\sum_i H(Q_i)-\sum_i H(A_i|Q_i)
+ =\sum_{p_z>0}p_z\log(b_z/p_z)\le\log\sum_{z\in E} b_z\le\log\rho.
+\end{equation}
+For the last step sample independent tables by drawing each entry from the indicated conditional law. The sum is the expected matrix bilinear form on the two square-root marginal vectors, of unit norm. Independence is only used for these test tables.
+
+For $K\ge0$ put $c_K(d)=\log(1+(d-1)2^{-K})\le2(d-1)2^{-K}$. Comparison with the distribution proportional to $2^{-K\mathbf1\{a\ne\hat a\}}$ gives $H(A_i|W,P_i,Y_i)\le K e_i+c_K(d)$. Hence each private cost is at least $H(A_i|W,Y_i)-K e_i-c_K(d)$. For the common cost take the global arithmetic mean below the maximum. Before $W$, $H(X|Y_i)=\log m-H(Q_i|T)\ge\log m-\log N$ without a marginal balance assumption. After $W$ use $H(X|W,Y_i)=H(Z|W,T)-H(Q_i|W,T)$. Averaging \eqref{eq:8} now yields
+\begin{equation}\label{eq:9}
+ R+K(D_1+D_2)\ \ge\ \log m-\log N-\log\rho-2c_K(d)
+ \ >\ \tfrac12\log m-\log(1-r)-2c_K(d).
+\end{equation}
+The first inequality defines a closed half-space and the second uses a fixed numerical strict inequality. One may send $K$ to infinity at zero distortion after closure. No conditioning on a tag occurs inside the maximum.
+
+\section{Existence of the relation}\label{sec:5}
+
+There are $N^{2N}$ pairs of prediction tables. To control their norms simultaneously we average high moments over two unit spheres before taking a union bound. Choose integers $N,m$ with $p=m/N^4\in(0,1/2]$. Require $0<r<1-\sqrt p$. Define
+\[
+ C_p=\frac{\ln((1-p)/p)}{1-2p},\quad C_{1/2}=2,\qquad
+ t=N^2 C_p((1-r)\sqrt p-p)^2,\qquad
+ d_{N,\ell}=\prod_{j=1}^\ell\frac{2j-1}{N+2j-2}.
+\]
+For any integer $\ell\ge1$ the test is
+\begin{equation}\label{eq:10}
+ \boxed{\quad B_\ell(t):=\frac{8N^{2N} \ell!}{t^\ell d_{N,\ell}^2}<1.\quad}
+\end{equation}
+We show that \eqref{eq:10} implies the existence of a relation of size $m$ satisfying \eqref{eq:6}.
+
+Select each of the $N^4$ records independently with probability $p$. In a fixed orientation and for fixed tables the tested records are distinct, even when table values repeat. The centered table matrix $Z_0$ thus has independent centered Bernoulli entries.
+
+For a Bernoulli variable $B$ of mean $p$ we use the Kearns--Saul inequality~\cite{KS},
+$\ln\mathbb E e^{s(B-p)}\le s^2/(4 C_p)$.
+Indeed let $h=\tfrac12\ln((1-p)/p)$. The left side is
+$(1/2-p)s+\ln\cosh(h-s/2)-\ln\cosh h$.
+The function $v\mapsto\ln\cosh\sqrt v$ is concave on $v\ge0$ since $\tanh u/u$ decreases for $u>0$ (differentiate, using $\sinh(2u)\ge2u$). Its tangent at $h^2$ gives the inequality, with the limit at zero. For fixed real unit vectors $x,y$ the squared coefficients of $x^\top Z_0 y$ sum to one. Exponential Markov optimization gives two-sided tail $\le 2e^{-C_p z^2}$ at $z>0$. Integration gives moment of order $2\ell$ at most $2(\ell!) C_p^{-\ell}$.
+
+For independent uniform sphere directions $x,y$ and a fixed real matrix $M$,
+\[
+ \mathbb E_{x,y}|x^\top My|^{2\ell}
+ =d_{N,\ell}\mathbb E_y\|My\|^{2\ell}\ge d_{N,\ell}^2\|M\|^{2\ell}.
+\]
+Use rotational invariance twice, the second time projecting onto a top right singular direction. The coordinate moment $d_{N,\ell}$ follows by writing a standard Gaussian as radius times independent uniform direction. Integration by parts gives successive even-moment ratios $2j-1$ for the coordinate and $N+2j-2$ for the radius. Thus the probability of any centered norm at least $N((1-r)\sqrt p-p)$ is at most $B_\ell(t)/2$ by Markov and the $2N^{2N}$ choices. The mean matrix has norm $Np$.
+
+The random count is at least $m$ with probability at least $1/2$. For details let $u=N^4-m\ge m$ and let $b_j$ be the binomial mass. The ratios $b_{m-j}/b_{m+j-1}$ for $1\le j\le m$ start at $u/(u+1)$ and each next ratio divides the preceding one by a factor at least one, since the multiplier is
+\[
+ \frac{1-(j/m)^2}{(1+1/u)^2-(j/u)^2}\le1.
+\]
+Pair the lower and upper masses. Therefore \eqref{eq:10} permits simultaneous success. Delete excess records. Entrywise decrease of a nonnegative matrix cannot increase its spectral norm, by testing absolute vectors. This proves \eqref{eq:6}. An unambiguous finite witness is the lexicographically first size-$m$ subset satisfying \eqref{eq:6}, decidable for rational $r$ by testing positive definiteness of $(1-r)^2(m/N^2)I-M^\top M$ for all tables. This prescription specifies the relation without listing its records.
+
+\section{Constants and the limits of the size calculation}\label{sec:6}
+
+The following rows pass \eqref{eq:10}. For each, \eqref{eq:7} gives rate at most $\tfrac12\log m+\epsilon$, and \eqref{eq:9} gives a strict pair gap exceeding the last column. The same gap per pair will survive the optional odd receiver in Section~\ref{sec:7}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$N$ & $m$ & $\ell$ & $r$ & $b$ & $K$ & $D$ & $\epsilon$ & Gap per pair\\
+\midrule
+256 & $2^{30}$ & 3744 & $1/6$ & $2^{64}$ & 32 & $2^{-12}$ & $2^{-10}$ & $23/100$\\
+96 & $2^{24}$ & 1200 & $1/512$ & $2^{66}$ & 32 & $2^{-18}$ & $2^{-14}$ & $2^{-10}$\\
+95 & $13\,919\,681$ & 1177 & $2^{-34}$ & $2^{128}$ & 64 & $2^{-44}$ & $2^{-40}$ & $2^{-35}$\\
+100 & $12\,323\,130$ & 1250 & $2^{-34}$ & $2^{128}$ & 64 & $2^{-44}$ & $2^{-40}$ & $2^{-35}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For row one use $(6/5)^{23}>2^6$ to take $g=6/23$ as a lower bound on $-\log(1-r)$. In the other rows take $g=r$. Subtract $2KD+4(2N-1)2^{-K}+\epsilon$. The error in \eqref{eq:7} is less than $D/2$. Independently replacing a receiver's side at each sample by a uniform symbol with probability $2^{-192}$ adds at most $b2^{-192}<D/2$ to its expected loss (charge the whole block if any replacement occurs). Specify arbitrary outputs on invalid indices. This gives full support, taking a constant alphabet for the odd receiver. Any noisy-side generator for \eqref{eq:1} works with the original sides at no larger cost, since all positive conditional entropies decrease and the decoder can simulate noise then minimize conditional expected loss. The same holds for $C$. This proves the positive-budget noise claim. No vanishing-error assertion at fixed replacement probability is needed.
+
+\subsection{Minimum alphabet budgets for the moment test}
+This optimization is over integers $N,m,\ell$ in Section~\ref{sec:5} and any positive slack $r$, with the side budget counted as $2N$ and source size $2m$. It concerns only the sufficient test. At $r=0$ the exponent is $N^2G(\sqrt m/N^2)$ with
+\[
+ G(x)=x^2(1-x)^2\,\frac{\ln((1-x^2)/x^2)}{1-2x^2}.
+\]
+Failure at zero slack excludes positive slack. The following finite inequalities and comparisons are certified by the standalone script.
+
+\begin{enumerate}
+\item $G$ increases up to $0.414$ and is below $71/500$ on $(0,1/\sqrt2]$. On the increasing interval the derivative sign is the sign of
+$(1-2x+2x^3)\ln((1-x^2)/x^2)-(1-2x^2)/(1+x)$.
+On $(0,.4]$ check intervals of width $1/40$ using the first polynomial at the right end, a log lower bound $33/20$ and the subtracted rational function at the left. On $[.4,.414]$ use width $.001$ and $157/100$. For the cap on $[.4,.5]$ use width $1/2000$, $x^2(1-x)^2$ at the right and $C_{x^2}$ at the left. The latter decreases since $\operatorname{atanh}(z)/z$ increases on $[0,1)$ by its power series, with $z=1-2x^2$. Beyond $.5$ both factors decrease.
+\item For every $N<95$ even $t=(71/500)N^2$ fails. At $N=95$ the zero-slack exponent for $m=13\,919\,680$ fails and its argument is below $.414$. This excludes every smaller $m$ at that $N$. For $95\le N<200$ test $m_0=12\,323\,129$ at zero slack. All fail and their arguments are below $.4$.
+\item For $N\ge200$ and $m\le m_0$, monotonicity and dropping $(1-x)^2$ give
+\[
+ t\le \frac{m_0}{N^2}\frac{\ln(N^4/m_0)}{1-2m_0/N^4}<2N\ln N.
+\]
+The middle bound decreases since $\ln(200^4/m_0)>2$ and the inequality holds at 200. As $\ell!/t^\ell\ge e^{-t}$ and $d_{N,\ell}\le1$, \eqref{eq:10} fails.
+\item For each exclusion, start at $B_0=8N^{2N}$. The successive ratio is
+$j(N+2j-2)^2/((2j-1)^2t)$, at least $j/t$. Check every end of a decreasing run through $\lfloor t\rfloor+1$. This covers infinitely many orders. Use upper exponents to exclude, lower ones to certify. For logs reduce to $q\in[1,2]$ by powers of two. With $z=(q-1)/(q+1)$ sum $2\sum_{i=0}^{20}z^{2i+1}/(2i+1)$ and bound the tail by $2z^{43}/(43(1-z^2))$. Round outward on a $2^{-60}$ grid. Use scaled integer square roots and cross multiplication in \eqref{eq:10}.
+
+\end{enumerate}
+Thus row three has the minimum side budget and then least source size at that budget. Row four has the least source size over this entire certificate. The two budget pairs $(2m,2N)$ are $(27\,839\,362,190)$ and $(24\,646\,260,200)$, respectively. Other methods could give smaller examples.
+
+\section{Independent groups and scaling}\label{sec:7}
+
+A layer may reach members of several pairs. Charging its full entropy to each of them would count the same transmission several times. We assign it to one group and keep track of how much it has already revealed about the remaining groups.
+
+\begin{theorem}[Direct sum]\label{thm:ds}
+Partition receivers into groups of size one or two. Let the source be a tuple of independent $X_j$, one per group. In group $j$ all losses and individual side channels depend on $X_j$ alone. Write $C_j$ for the common-plus-private rate of a pair and for the ordinary single-receiver rate of a singleton, in both cases evaluated at the local budgets. Then
+\begin{equation}\label{eq:11}
+ R_*=\sum_j R_{*,j},\qquad L=\sum_j C_j.
+\end{equation}
+The first identity works for groups of any size. In particular $L=C$ for two receivers, for every law and every feasible budget.
+\end{theorem}
+\begin{proof}
+
+\emph{Operational identity.} For a block message $M$, in group $j$ take $M$ itself as the common auxiliary on $X_j^b$ by marginalization. Choose the conditionally independent coupling of the individual side channels throughout this argument. Then locality gives the group Markov property, with the same individual rates and errors as for the original coupling. Each group's block rate in Section~\ref{sec:3} is at most $I(X_j^b;M)/b$. Independence yields $\sum_j I(X_j^b;M)\le I(X^b;M)\le H(M)$. The reverse bound is concatenation of independent codes, taking a common multiple of their lengths.
+
+\emph{Layer identity.} For the upper bound, concatenate local descriptions with independent kernels across groups. For the converse assign each layer to the first group it touches, in any fixed order of groups. At group $j$ write $B$ for all layers assigned to earlier groups, $U$ for the bundle assigned here. In every positive entropy of \eqref{eq:1} keep only targets in group $j$ and condition additionally on $B$. All earlier layers involving these targets belong to $B$ or the current bundle. Split the negative joint entropy by the group order as $-\sum_j H(U|X,B)$. This step does not require the encoder to use the new order.
+
+Within a pair let $F$ collect layers hitting both members and $P_i$ those hitting just member $i$ of the pair. In each common-layer maximum use fixed weights $\lambda_1+\lambda_2=1$, $\lambda_i\ge0$. For member $i$ the positive contribution is at least
+\[
+ \lambda_i H(F,P_i|B,Y_i)+(1-\lambda_i)H(P_i|F,B,Y_i).
+\]
+Indeed take weight $\lambda_i$ on the whole received chain and the remaining weight on the private chain, giving the latter all of $F$. Consequently the bundle charge is at least
+\begin{equation}\label{eq:12}
+ \sum_i\lambda_i H(F|B,Y_i)+\sum_i H(P_i|F,B,Y_i)-H(U|X,B).
+\end{equation}
+Replace the last term by $-H(U|X_j,B)+I(X_{\ne j};U|X_j,B)$. The first part of this replacement is bounded below by $-H(F|X_j,B)-\sum_i H(P_i|F,X_j,B)$. By the side Markov property \eqref{eq:12} therefore pays
+\[
+ \sum_i\lambda_i I(X_j;F|B,Y_i)+\sum_i I(X_j;P_i|F,B,Y_i)
+ +I(X_{\ne j};U|X_j,B).
+\]
+Use $(B,F)$ as the local common auxiliary, and choose the weights to attain its maximizing receiver. Its extra cost is at most $I(X_j;B)$, since $B-X_j-Y_i$. The reconstructions are legal since every layer reaching these members is included. For a singleton take all of $U$ as $F$, with weight one and no private term. Thus if $r_j$ denotes the generated local common-plus-private rate, the bundle pays at least
+\[
+ r_j-I(X_j;B)+I(X_{\ne j};U|X_j,B).
+\]
+The possible deficits telescope. Put $\Phi_j=I(X_{\ge j};B|X_{<j})$. Then
+\[
+ \Phi_{j+1}-\Phi_j=I(X_{>j};U|B,X_{\le j})-I(X_j;B|X_{<j})
+ \le I(X_{\ne j};U|X_j,B)-I(X_j;B),
+\]
+by the chain rule and independence. In fact, the right side minus the potential difference is exactly
+\[
+ I(X_{<j};U\mid X_j,B)+I(X_j;X_{<j}\mid B)\ge0.
+\]
+Both endpoint potentials are zero. This proves the bound for each generator. Mixing and closure preserve the sum bound since the local closed convex regions admit time sharing and the bounded component rates have convergent subsequences. This last argument also passes the operational bound to the boundary. No independence across the original auxiliary layers was assumed.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:finite}}
+Use $a$ independent copies of any one row of Section~\ref{sec:6}. When $c=1$, add an independent fair bit demanded by a receiver with constant side under Hamming loss. Send it uncoded. Its local one-letter rate is at least $1-KD-2^{1-K}$ by the entropy error bound. Thus with the row parameters
+\begin{equation}\label{eq:13}
+ \begin{aligned}
+ R_* &\le a(\tfrac12\log m+\epsilon)+c,\\
+ L &\ge a(\tfrac12\log m+g-2KD-4(2N-1)2^{-K})
+              +c(1-KD-2^{1-K}).
+ \end{aligned}
+\end{equation}
+Since $c\le a$, subtracting the first bound from the second gives
+\[
+ \frac{L-R_*}{a}\ge
+ g-\epsilon-3KD-\bigl(4(2N-1)+2\bigr)2^{-K}.
+\]
+This exceeds the last column of the table in Section~\ref{sec:6} in every row. At zero loss send $K\to\infty$ in \eqref{eq:9} and use \eqref{eq:7} asymptotically. On the deterministic cube one can use that same operational upper bound at every nonnegative distortion. Taking the first row gives the bounds of Theorem~\ref{thm:finite}, including the full-support claim by the replacement argument in Section~\ref{sec:6}. For a fixed-size witness at arbitrarily large $k$, duplicate either receiver of a pair. The same code works. For the lower bound, take the original pair as first group in the layer argument and keep only its bundle. Its charge is at least the pair bound, and every later bundle has nonnegative charge. No locality hypothesis on duplicated receivers is needed for this projection.
+
+\subsection{Unbounded and superlinear families}
+For an integer $t\ge1$ put $N=64t\,16^t$, $p=4^{-t}$, $m=pN^4$. The same random relation argument gives $\rho<2Np$. Indeed take a Euclidean $1/4$-net of size $\le9^N$ on each unit sphere by packing disjoint radius-$1/8$ balls inside the radius-$9/8$ ball. Approximating the two vectors in a norm-attaining bilinear form loses at most half its norm. Since $C_p\ge2$, the total probability that some centered norm is $\ge Np$ is at most
+\[
+ 4(9N)^{2N}\exp(-N^2p^2/2)<1/2.
+\]
+Use $Np^2/2=32t$ and $\ln(9N)<3+6+5t$. Trim as in Section~\ref{sec:5}. The pair gap at zero distortion is strictly larger than
+$\log(\sqrt p/(2p))=t-1$.
+With $t=\lceil\log k\rceil+2$, \eqref{eq:11} gives $\Omega(k\log k)$ with $\log|X|=O(k\log k)$ and polynomial individual side sizes. The linear and $k\log k$ orders both match the trivial bound $C\le H(X)\le\log |X|$ up to constants at these respective source budgets. The pair operational upper bound is $2\log N-t=7t+2\log(64t)$. Thus the limit inferior of the ratio $L/R_*$ along this family is at least $8/7$ for fixed $k$, since the lower bound and the comparison rate scale together. This is a lower bound on possible ratios. For positive operational rate the general upper bound is $k$, by using only private one-receiver codes and the individual converses.
+
+\section{A common distortion function}\label{sec:8}
+
+One can make the reproduction alphabet and the loss function identical across all receivers. With the first parameter choice in Section~\ref{sec:6} let $X^0$ denote the original tuple source, $A_i$ the respective demands. Append independent uniform labels $J_i$ of $s=(16k+1)2^{16}$ bits to the source. Receiver $i$ additionally knows $J_i$. All receivers use the same loss on triples $(j,z,u)$, zero exactly when $z=J_j$ and $u=A_j$, one otherwise. The code outputs its own index, known label and estimate. Its rate and error bounds are unchanged.
+
+For a generator of \eqref{eq:1} with rate $R$, the information $I(X^0,J_1,\ldots,J_k;V_{i,s'+1}\mid Y_i,J_i)$ in the layers received by $i$ is at most $R$, where $s'$ counts layers. Keep $i$ in the relevant maxima, discard other nonnegative terms and condition the negative entropies on fewer earlier layers. Here $Y_i$ denotes the original side. Let $p_i$ be the probability of outputting a different index and its correct label. Given the observations and the success indicator, on success at most $(k-2)s$ bits remain in the other labels, and otherwise at most $(k-1)s$. Thus $p_i s-1\le R$.
+
+Remove the labels from the source by generating all labels as an independent first layer for everyone, at zero cost, then using the same kernels. Positive entropies only decrease, and the negative chain entropy for the remaining layers is unchanged. A receiver keeps its own answer when the index agrees and uses a default otherwise. Its original error is at most $e_i+p_i$. The bound with $p_i\le(R+1)/s$ is affine and survives mixing and limits. For $R\le16k$ the added distortion is at most $2^{-16}$. For higher rates the claimed lower bound is automatic. In \eqref{eq:13} replace $D$ by $2^{-12}+2^{-16}$, retaining the same operational code rate. With $g=1/4$ the lower gap per pair, including the odd term, is at least $1/4-2^{-10}-96(2^{-12}+2^{-16})-(4\cdot511+2)2^{-32}>1/5$. The common loss allows several acceptable outputs for a given source letter.
+
+For two receivers one can also impose symmetry under simultaneous relabeling of the receivers, source coordinates and output indices. Append a fair public permutation to the source and sides. Assign the two roles by this permutation, and index the labels and the output triples by physical receiver. Swapping physical receivers acts on the source by swapping their labels and composing the public assignment with the swap. A physical receiver needs the same role at both matched positions. Match \emph{within each permutation class} using the same construction on the two subblocks. For fixed $m$ the two overheads are $O(\log b)$, and the sum of the unnormalized expected errors is $O(\sqrt b)$ by \eqref{eq:7}. The original tag and permutation are public. For the one-letter converse use the mean weights in \eqref{eq:12}, include the public permutation in the conditioning of \eqref{eq:8}, and apply the label argument as before. This gives the stated relabeling symmetry and a strict gap at vanishing distortion. The sides need not be exchangeable conditional on the unchanged source letter.
+
+\section{Equality cases, small alphabets and the uncorrected formula}\label{sec:9}
+
+\subsection{Single receiver}
+Write $W_i(D_i)$ for the minimum of $I(X;U|Y_i)$ with $U-X-Y_i$ and the required reconstruction. The map reduction in Section~\ref{sec:3} gives a finite compact alphabet. This is the Wyner--Ziv rate~\cite{WZ}. Indeed for message $M$ use the coordinate auxiliary $(M,Y_i^{-t})$ at coordinate $t$. The sum of its conditional informations is at most $I(X^b;M|Y_i^b)$ by conditional entropy subadditivity. Include an independent uniform time index and average, then take limits. This proves the individual lower bounds used above.
+
+\subsection{Acyclic deterministic observations}
+Form the undirected bipartite incidence graph with vertices the supported $x$ and the tagged side values $(i,y)$, joining $x$ to $(i,Y_i(x))$ for each $i$. If it is a forest, then for arbitrary losses
+\[
+ R_*=L=C=\max_i W_i(D_i).
+\]
+To see this, let $P_{v,x}$ be the optimal local reproduction distribution conditional on $x$ at adjacent vertex $v=(i,y)$. Since the side is deterministic at the encoder, one may take the actual reproduction as the local auxiliary by data processing. Construct a common random vector with one entry per side vertex $v$, independent entries conditional on $x$. If $v$ lies in the component of $x$, use distribution $P_{v,x'}$ where $x'$ is the first source vertex on the unique path from $v$ to $x$. Otherwise use a fixed distribution. For every side vertex $w$ and every $v\ne w$, this law is constant over the neighbors $x$ of $w$. Indeed the first edge from $v$ toward $w$ is the same for all those destinations, including when a destination lies on that path. Hence conditional on side $w$ the other entries contain no information even jointly with the $w$ entry. The local reproduction and information are exactly the desired ones. This proves the claim with common only.
+
+\subsection{Stochastically degraded observations}
+For the degraded case~\cite{HB,TCG}, relabel from weakest to strongest and couple as $X-Y_k-\cdots-Y_1$. This is sufficient because only the individual channels affect costs and errors. For $L$ the exact rate is the closed nested-layer boundary with cost
+\[
+ \sum_{i=1}^k I(X;U_i|U_{<i},Y_i),\qquad
+ \hat X_i=f_i(U_{\le i},Y_i).
+\]
+Achieve it by targeting $\{i,\ldots,k\}$ in order in \eqref{eq:1}, since the weakest target maximizes the conditional entropy. Here is the converse. Put $Y_{k+1}=X$. For each $i$ telescope $I(M;Y_{i+1}^b)-I(M;Y_i^b)$ by replacing coordinates from left to right. Independence across time gives the sum of differences
+\[
+ I(M,Y_{i+1}^{<t},Y_i^{>t};Y_{i+1,t})
+ - I(M,Y_{i+1}^{<t},Y_i^{>t};Y_{i,t}).
+\]
+For the displayed auxiliary $V$ we have $V-X_t-Y_{i+1,t}-Y_{i,t}$. Thus this difference equals the information with $Y_{i+1,t}$ conditional on $Y_{i,t}$ under the degraded coupling. Degrade the past to $Y_i^{<t}$, which only decreases the difference, and append all weaker side blocks excluding $t$, generated from $Y_i^{-t}$ without further change. The resulting variables are the nested tuples $(M,Y_1^{-t},\ldots,Y_i^{-t})$. Summing over $i$ telescopes algebraically to the nested cost at $t$, since each tuple is a prefix of the next and obeys the side Markov property. The starting sum is $I(M;X^b|Y_1^b)\le H(M)$. A uniform time index in the first layer gives the desired losses and bound. This includes arbitrary binary symmetric channel (BSC) observations of a single binary source, after flipping outputs to make crossovers at most $1/2$ and cascading independent BSCs in increasing crossover order. For $k=2$ the result also holds for $C$ by \eqref{eq:11}. For $k>2$ internal subset layers can be essential.
+
+In particular a two-receiver deterministic counterexample requires both side alphabets of size at least two and at least four supported source symbols. On up to three source symbols comparable partitions are degraded. The only incomparable case consists of two distinct singleton-versus-pair partitions on three symbols, giving a forest. For unrestricted noisy sides a constant side at one of two receivers still forces degradation.
+
+\subsection{Conditional less-noisy case}
+We include the following case of~\cite{TOW} to specify the hypotheses on the demands. Suppose receiver one must reproduce $A=A(X)$ at vanishing Hamming loss, $H(A|Y_1)\ge H(A|Y_2)$, and for every $U-X-(Y_1,Y_2)$ at the specified law,
+$I(U;Y_2|A)\ge I(U;Y_1|A)$. Then $R_*=L=C$ at $(0,D_2)$ and the rate is
+\[
+ H(A|Y_1)+W_{(A,Y_2)}(D_2),
+\]
+where the latter is the single-receiver rate with side $(A,Y_2)$. Send $A$ in common and use a second private layer. For the converse split $I(X^b;M|Y_1^b)$ into the demand term, at least $bH(A|Y_1)-o(b)$ by the error inequality, and $I(X^b;M|A^b,Y_1^b)$. The latter dominates $I(X^b;M|A^b,Y_2^b)$ by telescoping the two side mutual informations given $A^b$. At each coordinate take the auxiliary consisting of $M$, all other $A$ symbols and the mixed past and future side symbols. Their context without $M$ is independent of the current sample, so the assumed inequality applies. Finish with the single-receiver bound. If every receiver wants the very same function at zero loss, common transmission and the individual bound give $\max_i H(A|Y_i)$ for arbitrary channels, including more-capable ones. No implication from more-capable order alone to the conditional inequality was used.
+
+\subsection{Uncorrected subset formula}
+For $k\ge3$ and \eqref{eq:2}, take a prime $p>\max(k,|X|)$, inject $X$ into its residue field, and use a uniform independent $J$. Put $U_{[k]\setminus\{i\}}=J+iX$ for $i=1,\ldots,k$, all other layers constant. Every nonconstant share is independent of $X,Y$, and has constant strict supersets. Each receiver sees at least two shares and recovers $X$ by subtraction and division. Every term of \eqref{eq:2} is zero. Thus on the feasible domain $H_0=0$ and
+\begin{equation}\label{eq:14}
+ H_0=R_* \quad\Longleftrightarrow\quad
+ D_i\ge \mathbb E\min_a \mathbb E[d_i(X,a)|Y_i]\quad\text{for every }i.
+\end{equation}
+The right side gives a zero-message code. Conversely if a single-receiver rate is zero, compactness gives a zero-information auxiliary, conditionally independent of $X$ given the side, which cannot beat the side-only rule. A fair bit with constant sides and lossless demands gives $R_*=1$, $H_0=0$ at the absolute minimum $|X|=2$, $|Y_i|=1$ for strict failure. A singleton source cannot fail. Uniform $X$ of size $2^k$ gives the opposite-direction gap $R_*-H_0=k$. An achievable point strictly \emph{below} \eqref{eq:2} for $k\ge3$ is impossible under its stated constraints.
+
+\subsection{A binary separation for common and private descriptions}
+For $k\ge3$ take a fair bit, two active receivers with BSC crossover $1/4$ and vanishing Hamming error required, and at least one blind receiver with constant side and vacuous loss. The operational and $L$ rates are $h_2(1/4)$ by a common layer for the active pair alone and the individual converse. In $C$ put $u=I(X;W)$. The blind receiver forces common cost at least $u$. Each active side is a mixture of revealing the bit and replacing it by an independent fair bit, with equal weights. Revealing the mixture flag only decreases conditional entropy, so $H(X|W,Y_i)\ge (1-u)/2$. The two private costs sum to at least $1-u$ at zero loss, with the finite price corrections of \eqref{eq:9} before closure. Thus $C=1$, strictly larger. The sizes $|X|=2$, $\max_i|Y_i|=2$ are minimal for this failure. With all sides constant the encoder can send the reproduction tuple as one common auxiliary, and the single-receiver converse applied to the joint reproductions with all the constraints proves equality. The strict gap is $1-h_2(1/4)=\frac34\log 3-1>1/8$ by $3^2>2^3$.
+
+The multiplicative loss of $C$ can grow at least as $k-1$. Give $k-1$ active receivers identical erasure channels on a fair bit with erasure probability $1/(k-1)$ and one blind receiver with vacuous loss. Require vanishing loss for active receivers. Their individual rate, achievable as one subset description, is $1/(k-1)$. In the preceding argument the active private costs now total at least $(k-1)(1-u)/(k-1)=1-u$, so $C=1$. This also shows why bounds for $C$ alone would miss the question about richer subsets.
+
+Finally \eqref{eq:11} and \eqref{eq:3} describe different uses of products. For independent groups of one or two receivers, $L=R_*$ precisely when every group attains its own operational rate with its local common and private descriptions. The blind-receiver example shows that global $C$ need not have this property. Repetition of the same problem with the same receivers admits the cross-coordinate gain of Section~\ref{sec:4}. Correlation among the different sides conditional on $X$ is immaterial in both settings.
+
+\section{Sharp distortion range over instances and side alphabet bounds}\label{sec:10}
+
+There are two further consequences. The first puts a distribution-dependent ceiling on growth. The second classifies \emph{budget vectors for universal equality}, allowing the law and demand functions to vary.
+
+\subsection{Side information ceiling}
+For any coupling of the given side channels,
+\begin{equation}\label{eq:15}
+ 0\le L-R_*\le C-R_*
+ \le\min\left\{H(X),\ I(X;Y_1,\ldots,Y_k)\right\}
+ \le\sum_i\log|Y_i|.
+\end{equation}
+Take a code of length $b$ with message $M$ and reconstruction tuple sequence $\hat Z^b$. Then
+\[
+ \sum_t I(X_t;\hat Z_t)\le I(X^b;\hat Z^b)
+ \le I(X^b;M,Y^b)\le H(M)+b I(X;Y).
+\]
+Use the joint distribution of a uniform coordinate and its reconstruction tuple to define a new \emph{encoder kernel} given that coordinate of $X$. Sample the tuple by this kernel independently of the real sides conditional on $X$. As a common auxiliary with receivers simply reading their entries, it has the same average losses. Its cost is at most the information with $X$, bounded by the average coordinate information by including the independent time index. This proves \eqref{eq:15} by closure, also using the option of sending $X$. One may minimize the mutual information over couplings. In particular fixed individual side sizes imply an $O(k)$ ceiling regardless of the source alphabet. Theorem~\ref{thm:finite} attains the linear order.
+
+\subsection{How many budgets are active?}
+For function Hamming losses and finite arbitrary alphabets, fix any vector of nonnegative budgets. If fewer than two entries are below one, $L=C=R_*$ for every instance, by the individual converse and one private layer. Otherwise both $L-R_*$ and $C-R_*$ are unbounded over finite instances. Hence the set of common budgets permitting a gap is $[0,1)$ when the instance may vary. For a single fixed instance Section~\ref{sec:6} gives a whole interval.
+
+Use the family of Section~\ref{sec:7}, with $N=64t\,16^t$, $p=4^{-t}$ and $m=pN^4$. Impose the additional condition that fixing any three record coordinates leaves at most $2pN$ selected records. Before trimming each count is a sum of $N$ independent Bernoulli variables. The one-sided exponential bound of Section~\ref{sec:5} gives a total failure probability at most $4N^3\exp(-2p^2N)$. This and the net failure bound in Section~\ref{sec:7} are each less than $1/4$ since $Np^2=64t$, $\ln(9N)<9+5t$ and $\ln16<3$. Trim as before. For a deterministic specification use the lexicographically first relation meeting the cardinality, table and triple bounds. With untagged answers every atom of $(T,Q_1,Q_2,A_i)$ now has mass at most $1/N^3$.
+
+The zero-loss converse charges for both answers. At positive distortion we need a lower bound even on the event that only one answer is correct. The three-coordinate estimate above supplies it.
+
+For a pair consider any common and private generator. Reveal in the common auxiliary the subset $S$ of receivers whose answers are correct on that sample. This is a legal kernel since the sides and demands are deterministic functions of $X$. The common cost increases by at most $H(S)$ and each private cost increases by at most $H(S)$ by the mutual information chain rule. Thus the total increase is at most six bits. In the enlarged cost use the \emph{same mean weights} on the common terms for every event and drop the nonnegative information with $S$. Write $p_s=\Pr(S=s)>0$ when considering a conditional event.
+
+\begin{itemize}
+\item If $s=\{i\}$ then for \emph{either} $j=1,2$ the conditional common term $I(X;W|Y_j,S=s)$ is at least $I(A_i;W|Y_1,Y_2,S=s)$. This follows by splitting off the other side, a function of $X$, then using data processing. The active private term pays at least $H(A_i|W,Y_i,S=s)$ by exact recovery, hence at least $H(A_i|W,Y_1,Y_2,S=s)$. Together they pay at least $H(A_i|Y_1,Y_2,S=s)\ge\log N-1+\log p_s$. Indeed the conditional joint atom bound is $1/(N^3p_s)$ and the combined sides have at most $2N^2$ values.
+\item If $s=\{1,2\}$, apply \eqref{eq:8} under that event with exact answers. The entropy $H(Z|T,S=s)$ is at least $\log m+\log p_s$ by bounding the conditional $(T,Z)$ atoms by $1/(2mp_s)$ and subtracting at most one bit. The conditional mean common term plus both private terms pays at least $\log m+\log p_s-\log N-\log\rho>2\log N-1+\log p_s$.
+\item If $s$ is empty, zero is sufficient.
+\end{itemize}
+
+In particular the original cost is at least
+\[
+ \mathbb E|S|\log N-\Pr(S\ne\varnothing)
+ +\sum_{s\ne\varnothing}p_s\log p_s-3H(S).
+\]
+Thus putting $u_i=(1-D_i)_+$, averaging and paying $H(S)\le2$ for the $\log p_s$ terms yields
+\[
+ L=C\ge (u_1+u_2)\log N-9.
+\]
+The inequality extends to closed hulls by convexity of the positive part. On fraction $\min(u_1,u_2)$ of samples use the pair code at vanishing loss, on fraction $|u_1-u_2|$ send the more demanding receiver's answer, and on the rest output defaults. This gives
+\[
+ R_*\le (u_1+u_2)\log N-t\min(u_1,u_2).
+\]
+Hence the gap is at least $t\min(u_1,u_2)-9$. For extra receivers use vacuous demands and project to the first pair as in Section~\ref{sec:7}. For growth in $k$ use independent pairs instead. In particular at any fixed common $D<1$, taking $t=\lceil(\log k+10)/(1-D)\rceil$ gives a gap of at least $a(\log k+1)$ by \eqref{eq:11}, with an optional constant-demand odd receiver. The individual side sizes satisfy $2N=O_D((1+\log k)k^{4/(1-D)})$. Together with \eqref{eq:15} this also gives the optimal order under polynomial individual side sizes.
+
+For \eqref{eq:2} with $k\ge3$, a single budget below one suffices for opposite-direction failure over instances. Demand a uniform symbol with sufficiently large alphabet at that receiver with constant sides. The side-only error is $1-1/|X|$, so \eqref{eq:14} applies.
+
+\section{Binary sides and binary answers}\label{sec:11}
+
+To prove Theorem~\ref{thm:binary}, we would like to give each receiver just one bit of a question. The tag in Section~\ref{sec:4} poses a problem because finding a partner requires the whole tag sequence. A reversal-invariant relation lets us use the two halves of the block in place of the tags.
+
+\subsection{Removing the tag}
+Take $N=256$, $m=2^{30}$, $p=1/4$. Use the involution $\tau(u,v,a,b')=(a,b',u,v)$ on $[N]^4$. Keep its size-two orbits as pairs and arbitrarily pair its $N^2$ fixed points. Include both members of each pair with probability $p$, independently between pairs. There are $N^4/2$ trials of mean total $m/2$ selected pairs. The proof in Section~\ref{sec:5} gives probability at least half of having that many pairs.
+
+For a fixed table and unit vectors, group the coefficients $x_u y_v$ of tested cells by their pair. Their grouped squared sum is at most two by $(a+b)^2\le 2(a^2+b^2)$, since each tested cell is distinct. Hence the same concentration proof applies with $C_p/2$. At $r=1/40$, $\ell=3800$, \eqref{eq:10} still passes with its exponent \emph{halved}, even retaining the factor for two orientations. Trim whole pairs to get a $\tau$-invariant relation of size $m$ satisfying \eqref{eq:6}. Again take the first such relation in a specified lexicographic order.
+
+Use uniform $X=Z$ on $E$ with questions $(u,v)$ and demands $(a,b')$, without the tag. Equation \eqref{eq:9} is unchanged by using just the first orientation. In an even block, match the first half of records to the \emph{reversals} of the second half. Invariance makes these independent uniform words. An exact match gives both answers in both directions. Use the same covering list, without a tag imbalance term. For $b=2^{64}$ the rate is below $15+2^{-10}$ and each loss below $2^{-16}$.
+
+\subsection{Splitting and merging}
+Replace each of the two receivers by eight, indexed by bit position. Each gets just its own question bit and demands the same bit position of the answer. The two halves and the selected permutation are known, so copying works separately for every bit. Conversely given any layered generator, merge the eight targets into one receiver with all eight side bits. Replace each target set by its image on merged receivers. A merged receiver knows every earlier layer any constituent knew and has the full side vector. Every positive maximum in \eqref{eq:1} can only decrease. The negative entropy is unchanged. It can run all constituent rules, with whole-symbol error bounded by the sum of their errors. The conclusion persists through closure. This argument works for arbitrary groupings.
+
+Use $d=\lfloor k/16\rfloor$ independent copies and, for any remaining receivers, duplicate the first bit receiver. Project away these duplicates as in Section~\ref{sec:7}, or merge them with the identical original and ignore their extra outputs. After merging, \eqref{eq:11} applies to $d$ independent pairs. The gap divided by $d$ is greater than
+\[
+ 1/40-2^{-10}-16\cdot32\cdot2^{-16}-4(256-1)2^{-32}>1/100.
+\]
+This uses $-\log(1-r)>r$. The input size is $2^{30d}$. All side alphabets and demand alphabets have size at most two. If desired, ensure both symbols occur at every bit position by relabeling the $N$ symbols on each side and its matching answer by the same permutation. Indeed for either side its support has size at least $m/N^3=64$. Label two supported values by the all-zero and all-one words. Reversal invariance gives the same support for the corresponding answer. With all sides constant, \eqref{eq:15} forces equality, proving the absolute minimum for the maximum side size.
+
+\newpage
+\paragraph{Fewer receivers.} More generally for $h=\min(8,\lfloor k/2\rfloor)$ represent each question and answer by $h$ digits in a common base $\lceil256^{1/h}\rceil$. The same proof, mapping invalid output tuples to a fixed symbol, gives an upper bound of that base on the maximum side size for one strict instance. Unused receivers can be duplicates. Combining this with the side budget 190 from Section~\ref{sec:6} gives the following sufficient sizes. These are upper bounds only.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Receivers & 2--3 & 4--5 & 6--7 & 8--11 & 12--15\\
+\midrule
+Maximum side size & 190 & 16 & 7 & 4 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{Scope of the conclusions}
+The distinction between an alphabet bound and an exact minimum is already visible for two receivers. For arbitrary side channels the minimum source size for a strict $L$ gap lies between $2$ and $24\,646\,260$. The minimum maximum side size lies between $2$ and $190$. These upper bounds use different instances. Deterministic observations raise the source lower bound to four by Section~\ref{sec:9}. Theorem~\ref{thm:binary} settles the side minimum for $k\ge16$. Whether fewer receivers suffice with binary sides remains open here.
+
+The regularization in Section~\ref{sec:3} provides no finite cutoff on witnessing blocks. Neither the degraded argument nor the conditional less-noisy argument gives a classification of arbitrary lossy pairs. The shared loss in Section~\ref{sec:8} permits several correct outputs, leaving identical positive full-source Hamming losses as a separate question. The distortion range in Theorem~\ref{thm:growth} allows the law to vary with the budgets.
+
+\paragraph{Extent of verification.}
+The accompanying program \texttt{verify.py} uses integer and rational arithmetic for the four parameter choices in Section~\ref{sec:6}, the finite comparisons in the moment optimization, and the halved exponent and bit-error bound in Section~\ref{sec:11}. It checks the projection inequality on 224 binary linear examples by computing ranks. It exhausts 4,096 length-four blocks for a small tagged relation and 256 for a small reversal-invariant relation. Additional checks sample the scaling inequalities and the elementary examples of Section~\ref{sec:9}. The general entropy inequalities, the uniform growth bounds and the existence of the large relations and permutation lists follow from the proofs. The program does not construct those large objects.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HB} C.~Heegard and T.~Berger.
+Rate distortion when side information may be absent.
+\emph{IEEE Trans. Inf. Theory} \textbf{31}(6), 727--734 (1985).
+\doi{10.1109/TIT.1985.1057103}.
+
+\bibitem{PW} Qian Peng and Peiwei Wu.
+\emph{A counterexample to single-letter optimality in the two-decoder Heegard--Berger problem}.
+Zenodo (December 28, 2026). \doi{10.5281/zenodo.25694134}.
+
+\bibitem{KS} E.~Schlemm.
+The Kearns--Saul inequality for Bernoulli and Poisson-binomial distributions.
+\emph{J. Theoret. Probab.} \textbf{29}(1), 48--62 (2016).
+\doi{10.1007/s10959-014-0564-x}.
+
+\bibitem{TCG} R.~Timo, T.~Chan and A.~Grant.
+Rate distortion with side-information at many decoders.
+\emph{IEEE Trans. Inf. Theory} \textbf{57}(8), 5240--5257 (2011).
+\doi{10.1109/TIT.2011.2158472}.
+
+\bibitem{TOW} R.~Timo, T.~J.~Oechtering and M.~Wigger.
+Source coding problems with conditionally less noisy side information.
+\emph{IEEE Trans. Inf. Theory} \textbf{60}(9), 5516--5532 (2014).
+\doi{10.1109/TIT.2014.2337297}.
+
+\bibitem{WZ} A.~D.~Wyner and J.~Ziv.
+The rate-distortion function for source coding with side information at the decoder.
+\emph{IEEE Trans. Inf. Theory} \textbf{22}(1), 1--10 (1976).
+\doi{10.1109/TIT.1976.1055508}.
+\end{thebibliography}
+\end{document}
