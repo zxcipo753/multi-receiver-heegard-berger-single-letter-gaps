@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact offline checks for PROOF.md. No data files or third-party modules."""
+"""Exact offline checks for the multi-receiver Heegard-Berger separation proof. No data files or third-party modules."""
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
 if not __debug__:

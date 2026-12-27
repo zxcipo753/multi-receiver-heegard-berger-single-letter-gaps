@@ -2,7 +2,7 @@
   "title": "Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a memoryless source with k receivers, we compare the operational rate with an achievable single-letter rate allowing arbitrary finite ordered lists of receiver subsets, repeated targets and correlated descriptions. For every k ≥ 2 the gap can exceed 0.23 floor(k/2) bits per sample at function Hamming distortion 2⁻¹², even with full joint support. Binary observations and binary demands suffice for a gap above floor(k/16)/100 at distortion 2⁻¹⁶ for k ≥ 16. At every fixed common distortion below one, polynomial individual side alphabet sizes permit gaps of order k log k. A direct-sum theorem accounts for descriptions that reach several independent receiver pairs. Over unrestricted finite instances the additive gap is unbounded exactly when at least two function Hamming budgets are below one.",
+  "description": "For a memoryless source with k receivers, we compare the operational rate with an achievable single-letter rate allowing arbitrary finite ordered lists of receiver subsets, repeated targets and correlated descriptions. For every k ≥ 2 the gap can exceed 0.23 floor(k/2) bits per sample at function Hamming distortion 2⁻¹², even with full joint support. Binary observations and binary demands suffice for a gap above floor(k/16)/100 at distortion 2⁻¹⁶ for k ≥ 16. At every fixed common distortion below one, polynomial individual side alphabet sizes permit gaps of order k log k. A direct-sum theorem accounts for descriptions that reach several independent receiver pairs. Over unrestricted finite instances the additive gap is unbounded exactly when at least two function Hamming budgets are below one.<p>Version 1.0.1 refines the bibliographic phrasing and companion DOI cross-reference, cleans verification script header metadata, and adds a partial Stage-1 Lean 4 formalization companion archive (<code>heegard-berger-all-k-lean4-v101.tar.gz</code>) verifying 95 structural root theorems with zero <code>sorry</code> and standard axioms only; the complete analytic proof remains in the manuscript.</p>",
   "keywords": [
     "Heegard-Berger problem",
     "rate-distortion theory",
@@ -30,7 +30,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "10.5281/zenodo.25694134",
+      "identifier": "10.5281/zenodo.25695735",
       "relation": "references",
       "scheme": "doi"
     }
