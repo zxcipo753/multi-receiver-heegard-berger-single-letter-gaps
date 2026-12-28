@@ -31,8 +31,12 @@ tectonic main.tex
 
 A successful run ends with `All exact checks passed.` The script checks the finite moment comparisons, size exclusions, error and rate margins, and binary splitting constants. It also tests 224 binary linear examples and exhausts 4,096 tagged and 256 untagged toy blocks. The large relations and permutation lists are specified by existence proofs and deterministic selection. The script neither builds them nor proves the general entropy inequalities.
 
-The checksum list covers the manuscript, PDF, verifier, README and citation file. It omits itself and the hidden Zenodo metadata so the same command works on the public files alone.
+The checksum list covers the manuscript, PDF, verifier, README, citation file and Lean 4 companion archive. It omits itself and the hidden Zenodo metadata so the same command works on the public files alone.
 
-## Lean 4 Companion Archive (`v1.0.1`)
+## Lean 4 Companion Archive
 
-`heegard-berger-all-k-lean4-v101.tar.gz` provides a partial Stage-1 Lean 4 formalization archive covering 95 verified structural root theorems (zero `sorry`, standard axioms only); the complete analytic proof remains in `main.tex` / `main.pdf`.
+The companion archive `heegard-berger-all-k-lean4-v102.tar.gz` formalizes Theorems 1–3, Proposition 4 and Theorem 5 in the finite-alphabet model of Sections 1 and 2. Inside the archive, `SCOPE.md` maps each numbered result to its Lean declarations and documents where the formal constructions differ from the manuscript (including the polynomial growth exponent for Theorem 3 at $k\ge 2$). Unnumbered examples, optimization of the sufficient moment test and the standalone numerical checks in `verify.py` are outside its scope. The archive includes `SHA256SUMS`, `verification.json`, replay scripts and verification logs.
+
+## Author Contributions and Use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

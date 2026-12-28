@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using these results or the verification program."
-type: software
+type: dataset
 title: "Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps"
 authors:
   - family-names: Peng
@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
+version: "1.0.2"
 date-released: 2026-12-28
 repository-code: "https://github.com/zxcipo753/multi-receiver-heegard-berger-single-letter-gaps"
 keywords:

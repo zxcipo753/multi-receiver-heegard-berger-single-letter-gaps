@@ -505,8 +505,11 @@ The regularization in Section~\ref{sec:3} provides no finite cutoff on witnessin
 \paragraph{Extent of verification.}
 The accompanying program \texttt{verify.py} uses integer and rational arithmetic for the four parameter choices in Section~\ref{sec:6}, the finite comparisons in the moment optimization, and the halved exponent and bit-error bound in Section~\ref{sec:11}. It checks the projection inequality on 224 binary linear examples by computing ranks. It exhausts 4,096 length-four blocks for a small tagged relation and 256 for a small reversal-invariant relation. Additional checks sample the scaling inequalities and the elementary examples of Section~\ref{sec:9}. The general entropy inequalities, the uniform growth bounds and the existence of the large relations and permutation lists follow from the proofs. The program does not construct those large objects.
 
+\paragraph{Formalization.}
+A companion Lean~4 archive (\texttt{heegard-berger-all-k-lean4-v102.tar.gz}) formalizes Theorems~1--3, Proposition~4, and Theorem~5 in the finite-alphabet model of Sections~1 and~2, with \texttt{SCOPE.md} mapping each numbered result to its Lean declarations. The formal proofs use alternative finite relation and padding constructions and establish the polynomial growth bound of Theorem~3 for $k\ge 2$ with a different exponent from the explicit estimate in Section~10. Unnumbered examples, optimization of the sufficient moment test, and the standalone numerical checks in \texttt{verify.py} are outside its scope.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{9}
