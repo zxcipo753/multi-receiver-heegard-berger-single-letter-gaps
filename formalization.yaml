@@ -1,0 +1,201 @@
+version: v0.4
+project:
+  name: "Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps"
+  description: >-
+    One encoder broadcasts a fixed-length message about a finite memoryless
+    source to k receivers with different side information. Let R⋆ be the
+    operational rate, L the rate for arbitrary finite ordered lists with
+    the charge and local decoding rule of equation (1), and C the
+    common-plus-private rate. Lists are achievable and R⋆ ≤ L ≤ C.
+    For independent source coordinates and a partition into groups whose
+    losses and individual side channels depend only on the local coordinate,
+    both R⋆ and L add across groups, even when layers reach several groups.
+    For one or two receivers L = C.
+    For every k ≥ 2, put a = ⌊k/2⌋ and c = k − 2a. Function Hamming
+    examples with 2^(31a+c) source letters and at most 512 side letters
+    per receiver give L − R⋆ > 0.23a bits per sample at distortion 2⁻¹²,
+    both with deterministic observations and with full joint support.
+    For k ≥ 16, deterministic binary observations and Boolean demands
+    suffice for a gap above ⌊k/16⌋/100 at 2⁻¹⁶. At fixed nonnegative
+    function Hamming budgets the gap over finite instances is unbounded
+    exactly when at least two budgets are below one. Otherwise all three
+    rates agree. At each common 0 ≤ D < 1 the worst gap has order k
+    under a sufficiently large constant side cap and k log₂ k under a
+    sufficiently large polynomial cap. A general ceiling on C − R⋆ is
+    the sum of the logarithms of the individual side alphabet sizes.
+  url: https://github.com/zxcipo753/multi-receiver-heegard-berger-single-letter-gaps
+  license: MIT
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+      email: qianpeng@student.unimelb.edu.au
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+
+classification:
+  arxiv: [cs.IT, math.IT]
+  msc2020: [94A34, 94A29, 94A17, 94A24]
+
+sources:
+  - type: paper
+    title: "Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25709682"
+    location: Zenodo v1.0.2, 28 December 2026, Theorems 1–3, Proposition 4 and Theorem 5
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The concept DOI is 10.5281/zenodo.25695034. Sections 1 and 2 fix the
+      finite model and equation (1). Sections 4–7 give the finite gaps and
+      direct sum. Sections 10 and 11 treat distortion, growth and binary
+      sides. The formal proofs change the relation, padding and growth
+      constructions as detailed below. The project URL identifies the
+      manuscript repository. Zenodo lists the deposit under CC BY 4.0.
+      Qian Peng is the sole corresponding author.
+  - type: paper
+    title: A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25695735"
+    location: Zenodo v1.0.1, Theorem 1 and Sections 2–6
+    relationship: adapts
+    note: >-
+      The earlier common-plus-private separation treats two decoders at
+      2⁻¹⁵ and a growing family at zero distortion. Section 4 of the present
+      paper extends its matching argument. The new comparison allows
+      interleaved, overlapping targets and proves additivity, binary
+      examples and growth at positive distortion. The earlier numerical
+      witnesses are outside this comparison.
+  - type: paper
+    title: Rate distortion when side information may be absent
+    authors: [Chris Heegard, Toby Berger]
+    id: "doi:10.1109/TIT.1985.1057103"
+    location: IEEE Transactions on Information Theory 31(6), 727–734 (1985), Theorem 2
+    relationship: adapts
+    note: >-
+      C extends the two-decoder common and private construction to k
+      receivers. For a pair the comparison proves L = C and preserves
+      achievability. The uncorrected many-decoder subset sum is excluded.
+  - type: paper
+    title: Rate Distortion With Side-Information at Many Decoders
+    authors: [Roy Timo, Terence Chan, Alex Grant]
+    id: "doi:10.1109/TIT.2011.2158472"
+    location: IEEE Transactions on Information Theory 57(8), 5240–5257 (2011)
+    relationship: background
+    note: >-
+      Their three-decoder example makes the uncorrected expression zero
+      when the required rate is positive. Here the achievable list cost
+      can exceed the operational optimum. Their revised bound is not a target.
+  - type: paper
+    title: The rate-distortion function for source coding with side information at the decoder
+    authors: [Aaron D. Wyner, Jacob Ziv]
+    id: "doi:10.1109/TIT.1976.1055508"
+    location: IEEE Transactions on Information Theory 22(1), 1–10 (1976)
+    relationship: background
+    note: >-
+      The Wyner–Ziv functional identifies the singleton term in Section 7.
+      HB.singleton equates C to the closed one-auxiliary rate on a singleton.
+      That target does not state the single-decoder operational coding theorem.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25709682"
+    relationship: builds-on
+    note: >-
+      The authors' v1.0.2 Lean archive supplies the 86 HB modules and
+      pinned dependencies. This adaptation names proof obligations, makes
+      numeral casts and spectral thresholds explicit, adjusts the corresponding
+      proofs and adds an independent Challenge. The Solution re-exports
+      the local proof library. The original archive covers 134 export roots.
+  - id: "doi:10.5281/zenodo.25695735"
+    relationship: adapts
+    note: >-
+      The authors report adapting finite-law, entropy, matching, variance,
+      posterior, noise and repetition arguments from their two-decoder Lean
+      project. The development here has its own multi-receiver model.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    The authors jointly credit both systems with proof exploration, Lean
+    formalization, verification scripting and manuscript drafting. Codex
+    prepared this interface, proof refactoring, configuration, documentation
+    and static comparisons.
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    Qian Peng and Peiwei Wu report reviewing and revising the manuscript
+    and formalization scope. Codex compared the 38 statements, definitions
+    and proof sources with the manuscript and v1.0.2 archive. The reported
+    Colab revision is 14c57ad399f2a6bc6de0d372a229f1dc977512a9.
+    Comparator passed with Lean default. Both con-ron --verified and
+    con-leche --verified accepted 23,509 declarations each.
+    leanchecker-paranoid returned zero. After an incompatible-header error
+    in a standalone lean4lean attempt, a separate Comparator replay accepted
+    the solution with Lean paranoid and lean4lean (23,506 declarations).
+    The partial log ends as NanoDa starts. The reported advisory nanoda_bin
+    run hit a memory limit above 50 GiB. Both Comparator runs disabled
+    the sandbox, warned about the Mathlib URL and omitted a commit hash. These are
+    pre-submission checks. No independent human review, protected Palomar
+    verification or registration is claimed.
+
+scope:
+  included: >-
+    All 28 declarations in the five numbered coverage lists of the release
+    verification record and ten supporting model lemmas are compared.
+    Theorem 1 gives R⋆ ≤ a(15 + 2⁻¹⁰) + c and C − R⋆ ≥ L − R⋆ > 23a/100.
+    The deterministic case covers 0 ≤ Dᵢ ≤ 2⁻¹² with origin gap at least
+    a log₂(6/5). The full-support case uses common D = 2⁻¹². Theorem 2
+    uses 2^(30⌊k/16⌋) source letters and two side letters per receiver.
+    The singleton-side obstruction gives minimal maximum side size for k ≥ 16.
+    The comparison includes both relation and witness results, tagged bounds
+    and the digit-merging inequality. Theorem 3 and its supporting targets
+    give the budget dichotomy, lower families and side ceilings. Proposition 4
+    covers generators, closed list achievability and the rate inequalities.
+    Theorem 5 and its supporting targets give the two direct sums and the
+    one- and two-receiver identities.
+  conventions: >-
+    The paper uses finite alphabets and nonnegative losses. R⋆ takes the
+    closed upward hull of positive-length deterministic fixed-bit codes on
+    independent samples. Zero budget permits vanishing expected average loss.
+    C and L use closed convex upward hulls, finite joint kernels given the
+    source and local decoders. Rate infima are extended real. Numerical gaps
+    use feasible budgets. In the direct sums, a bijection partitions receivers.
+    The global source and coordinate tuple determine each other on the whole
+    sample space. Coordinates use a common finite ambient type and the groups
+    have a finite linear order. Losses factor pointwise and individual side
+    channels factor in law. Joint independence of sides is unnecessary.
+    Product coordinates give entropy additivity, which the general sums
+    take as a hypothesis. The list sum requires nonempty groups.
+  alignment: >-
+    Grid.Good uses non-strict spectral bounds 128/(6/5) and 128/(40/39).
+    Grid.rhoBound is a defined helper and Grid.rhoBound_eq is a library
+    proof. Neither is a separate target. Strict rate gaps survive.
+    For odd k in Theorem 1 an independent bit enlarges the source and the
+    spare receiver has a constant demand. In Theorem 2 spare receivers
+    copy one observation and demand constant false. Sizes count designated
+    alphabets. For 0 ≤ D < 1 and k ≥ 2 the polynomial family gives a strict
+    gap above ⌊k/2⌋(log₂ k + 1). The proof uses exponent 32u + 1 for a
+    natural u with u(1 − D) > 9. The statement quantifies existentially
+    over the exponent. The order lower bounds are strict at k/3 and
+    k log₂ k/3. The upper bounds are k log₂ B and b k log₂ k for caps B
+    and k^b, respectively.
+  excluded: >-
+    The uncorrected subset formula, the stronger mutual-information bound
+    in equation (15), the explicit Section 10 side-size estimate, unnumbered
+    examples, optimization of the sufficient moment test and standalone
+    numerical experiments are outside the selection. Existence proofs do
+    not enumerate the large relations or codebooks.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+known_gaps:
+  - Sixteen receivers suffice for the binary gap. Minimality of the receiver count is open here.
+  - Boolean functions may be constant. Neither full support nor use of both values is required in the binary case.
+  - Unboundedness varies the finite instance and side cap with the threshold. Each fixed feasible instance has a finite gap.
+  - The comparison fixes the charge and decoder rule of equation (1). Other single-letter formulas remain possible.
+  - Novelty and priority have not been established.
