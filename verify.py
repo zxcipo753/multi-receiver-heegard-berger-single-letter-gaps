@@ -22,6 +22,7 @@ def ceil_grid(q):
 
 
 def small_ln(q):
+    q = F(q)
     assert 1 <= q <= 2
     z = (q - 1) / (q + 1)
     lo = 2 * sum(z**(2*i+1) / (2*i+1) for i in range(21))
@@ -53,7 +54,8 @@ def exponent(n, m, slack=F(0)):
     c, d = concentration(p)
     a = F(isqrt(p.numerator * UNIT**2 // p.denominator), UNIT)
     b = a + F(1, UNIT)
-    assert a*(1-slack) > p
+    assert 0 <= slack < 1 and a*(1-slack) > p
+    assert a*a <= p < b*b
     return (floor_grid(n*n * c * (a*(1-slack)-p)**2),
             ceil_grid(n*n * d * (b*(1-slack)-p)**2))
 
@@ -135,6 +137,8 @@ def check_witnesses():
         assert F(b,2**192) < D/2
         loss = 2*K*D + F(4*(2*n-1),2**K)
         assert g-loss-pad > goal
+        # c/a <= 1. Test the uniform margin before sampling individual k.
+        assert g-pad-3*K*D-F(4*(2*n-1)+2,2**K) > goal
         print("PASS  N=%d m=%d pair gap > %s at D=%s" % (n,m,goal,D))
         for k in (2,3,4,5,6,7,8,9,10,15,16,31,32,64):
             a,c = divmod(k,2)
@@ -155,13 +159,27 @@ def check_witnesses():
         assert 32*t > 2*(3+6+5*t)+3
         assert n**4*p == (2**(7*t)*(64*t)**2)**2
         assert F(1,2**t)/(2*p) == 2**(t-1)
-        assert 2*n*p*p > 3+3*(6+5*t)
-        assert (2*p*n).denominator == 1
+        # With K = log_2 n, the argument of the penalty logarithm is < 2.
+        assert 1+F(n-1,n) < 2
+        assert (n**4*p)/(n*(2*n*p)) == F(n*n,2)
     for k in (2,3,4,5,8,12,17,64):
+        ceil_log = (k-1).bit_length()
+        if k == 2**ceil_log:
+            low = high = F(ceil_log)
+        else:
+            lo,hi = ln(k)
+            low,high = lo/U2,hi/L2
+        assert ceil_log-1 < low <= high <= ceil_log
         for D in (F(0),F(1,2),F(255,256)):
-            ceil_log = (k-1).bit_length()
-            t = ((ceil_log+10)/(1-D)).__ceil__()
-            assert t*(1-D)-9 >= ceil_log+1
+            delta = 1-D
+            # Certify the exact ceiling, including k that are not powers of two.
+            t = ((high+10)/delta).__ceil__()
+            assert (t-1)*delta < low+10 and t*delta-3 >= high+7
+            # Independently check the alternative parameter choice in SCOPE.md.
+            q = 9//delta+1
+            t_alt = q*ceil_log
+            assert q*delta > 9 and t_alt*delta-7 > high+1
+            assert 16*t_alt+1 <= (32*q+1)*low
     assert 3**2 > 2**3
     print("PASS  equal-loss and scaling constants")
 
@@ -230,7 +248,13 @@ def check_projection():
                     for i in group:
                         if i in who:
                             earlier[i] += word
-                new_phi = info(sum(xs[j+1:],[]),prior+u,sum(xs[:j+1],[]))
+                before,after = sum(xs[:j],[]),sum(xs[j+1:],[])
+                new_phi = info(after,prior+u,before+xs[j])
+                credit = info(before+after,u,xs[j]+prior)
+                debit = info(xs[j],prior,[])
+                remainder = info(before,u,xs[j]+prior)+info(xs[j],before,prior)
+                assert charge >= local+credit-debit
+                assert credit-debit == new_phi-old_phi+remainder and remainder >= 0
                 assert charge >= local+new_phi-old_phi
                 prior += u
                 old_phi = new_phi
@@ -238,6 +262,7 @@ def check_projection():
                 charged += charge
             assert old_phi == 0 and rate >= charged >= projected
             count += 1
+    assert count == 224
     print("PASS  %d exact rank tests of overlapping subset layers and group projections" % count)
 
 
@@ -255,17 +280,21 @@ def check_split():
     def reverse(z):
         return z[2:]+z[:2]
     assert set(map(reverse,E)) == set(E)
+    checked = 0
     for a,b,c,d in product(E,repeat=4):
         left,right = (a,b),(c,d)
         want = sum((Counter(left)-Counter(map(reverse,right))).values())
         pi = min(permutations(range(2)),
                  key=lambda perm: sum(left[i]!=reverse(right[j]) for i,j in enumerate(perm)))
+        assert sum(left[i]!=reverse(right[j]) for i,j in enumerate(pi)) == want
         for h,bit in product(range(2),repeat=2):
             errors = 0
             for i,j in enumerate(pi):
                 for z,w in ((left[i],right[j]),(right[j],left[i])):
                     errors += ((z[h+2]^w[h]) >> bit) & 1
             assert errors <= 2*want
+        checked += 1
+    assert checked == 256
     print("PASS  tag-free moment, split receiver gap and bit copying")
 
 
@@ -273,7 +302,7 @@ def check_pad_and_binary():
     for k in range(3,10):
         p = 11
         for secret in range(p):
-            rows = [tuple((key+i*secret)%p for i in range(k)) for key in range(p)]
+            rows = [tuple((key+i*secret)%p for i in range(1,k+1)) for key in range(p)]
             for i in range(k):
                 assert sorted(row[i] for row in rows) == list(range(p))
             for i,j in combinations(range(k),2):

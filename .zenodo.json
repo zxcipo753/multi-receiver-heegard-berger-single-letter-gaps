@@ -2,7 +2,7 @@
   "title": "Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publication_date": "2026-12-28",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a memoryless source with k receivers, we compare the operational rate with an achievable single-letter rate allowing arbitrary finite ordered lists of receiver subsets, repeated targets and correlated descriptions. For every k ≥ 2 the gap can exceed 0.23 floor(k/2) bits per sample at function Hamming distortion 2⁻¹², even with full joint support. Binary observations and binary demands suffice for a gap above floor(k/16)/100 at distortion 2⁻¹⁶ for k ≥ 16. At every fixed common distortion below one, polynomial individual side alphabet sizes permit gaps of order k log k. A direct-sum theorem accounts for descriptions that reach several independent receiver pairs. Over unrestricted finite instances the additive gap is unbounded exactly when at least two function Hamming budgets are below one. The Lean 4 companion archive formalizes Theorems 1–3, Proposition 4 and Theorem 5 in the finite-alphabet model of Sections 1 and 2; unnumbered examples, moment-test parameter optimization and the standalone numerical checks are outside its scope.",
+  "description": "First released on 2026-12-28 (v1 DOI: 10.5281/zenodo.25695035). For a memoryless source with k receivers, we compare the operational rate with an achievable single-letter rate allowing arbitrary finite ordered lists of receiver subsets, repeated targets and correlated descriptions. For every k ≥ 2 the gap can exceed 0.23 floor(k/2) bits per sample at function Hamming distortion 2⁻¹², even with full joint support. Binary observations and binary demands suffice for a gap above floor(k/16)/100 at distortion 2⁻¹⁶ for k ≥ 16. At every fixed common distortion below one, polynomial individual side alphabet sizes permit gaps of order k log k. A direct-sum theorem accounts for descriptions that reach several independent receiver pairs. Over unrestricted finite instances the additive gap is unbounded exactly when at least two function Hamming budgets are below one. The Lean 4 companion archive formalizes Theorems 1–3, Proposition 4 and Theorem 5 in the finite-alphabet model of Sections 1 and 2; unnumbered examples, moment-test parameter optimization and the standalone numerical checks are outside its scope.",
   "keywords": [
     "Heegard-Berger problem",
     "rate-distortion theory",
@@ -25,6 +25,11 @@
   "language": "eng",
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25709682",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/multi-receiver-heegard-berger-single-letter-gaps",
       "relation": "isSupplementTo",
       "scheme": "url"
@@ -33,6 +38,15 @@
       "identifier": "10.5281/zenodo.25695735",
       "relation": "references",
       "scheme": "doi"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Multi-Receiver Suboptimality of Unrestricted Single-Letter Descriptions in the Heegard–Berger Problem: Linear-in-k, Binary-Side-Information, and Ω(k log k) Gaps
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
-December 28, 2026 · [Preprint](main.pdf) · [LaTeX source](main.tex) · [Repository](https://github.com/zxcipo753/multi-receiver-heegard-berger-single-letter-gaps)
+December 28, 2026 · [Published record](https://doi.org/10.5281/zenodo.25695034) · [Preprint](main.pdf) · [LaTeX source](main.tex) · [Repository](https://github.com/zxcipo753/multi-receiver-heegard-berger-single-letter-gaps)
 
 The companion paper [A counterexample to single-letter optimality in the two-decoder Heegard–Berger problem](https://doi.org/10.5281/zenodo.25695735) treats two decoders. This paper asks whether sharing descriptions across arbitrary subsets of receivers can eliminate the gap.
 
@@ -35,7 +35,7 @@ The checksum list covers the manuscript, PDF, verifier, README, citation file an
 
 ## Lean 4 Companion Archive
 
-The companion archive `heegard-berger-all-k-lean4-v102.tar.gz` formalizes Theorems 1–3, Proposition 4 and Theorem 5 in the finite-alphabet model of Sections 1 and 2. Inside the archive, `SCOPE.md` maps each numbered result to its Lean declarations and documents where the formal constructions differ from the manuscript (including the polynomial growth exponent for Theorem 3 at $k\ge 2$). Unnumbered examples, optimization of the sufficient moment test and the standalone numerical checks in `verify.py` are outside its scope. The archive includes `SHA256SUMS`, `verification.json`, replay scripts and verification logs.
+The companion archive `heegard-berger-all-k-lean4-v102.tar.gz` formalizes Theorems 1–3, Proposition 4 and Theorem 5 in the finite-alphabet model of Sections 1 and 2. Inside the archive, `SCOPE.md` maps each numbered result to its Lean declarations and documents where the formal constructions differ from the manuscript (including the polynomial growth exponent for Theorem 3 at $k\ge 2$). Unnumbered examples, optimization of the sufficient moment test and the standalone numerical checks in `verify.py` are outside its scope. The manuscript gives $O_D((1+\log k)k^{4/(1-D)})$ side symbols per receiver. The formal proof gives the cap $k^{32q+1}$ for a fixed integer $q$ with $q(1-D)>9$. Both imply the polynomial envelope in Theorem 3. The archive includes `SHA256SUMS`, `verification.json`, replay scripts and verification logs.
 
 ## Author Contributions and Use of AI
 
